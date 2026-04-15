@@ -1,0 +1,20 @@
+{
+  "name": "trello-clone-mern",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "predev": "powershell -ExecutionPolicy Bypass -File scripts/stop-dev-ports.ps1",
+    "dev": "concurrently -k -n server,client \"npm --workspace server run dev\" \"node scripts/wait-for-health.js http://localhost:5000/api/health && npm --workspace client run dev\"",
+    "client:dev": "npm --workspace client run dev",
+    "server:dev": "npm --workspace server run dev",
+    "client:build": "npm --workspace client run build",
+    "smoke": "node scripts/smoke-api.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
