@@ -1,3 +1,7 @@
+import { apiUrl } from "./baseUrl";
+
+const apiFetch = (input, init) => fetch(apiUrl(input), init);
+
 async function readAuthResponse(response, fallbackMessage) {
   const contentType = response.headers.get("content-type") || "";
   let data;
@@ -24,7 +28,7 @@ async function readAuthResponse(response, fallbackMessage) {
 }
 
 export async function loginUser(credentials) {
-  const response = await fetch("/api/auth/login", {
+  const response = await apiFetch("/api/auth/login", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -36,7 +40,7 @@ export async function loginUser(credentials) {
 }
 
 export async function registerUser(payload) {
-  const response = await fetch("/api/auth/register", {
+  const response = await apiFetch("/api/auth/register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

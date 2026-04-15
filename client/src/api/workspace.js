@@ -1,3 +1,7 @@
+import { apiUrl } from "./baseUrl";
+
+const apiFetch = (input, init) => fetch(apiUrl(input), init);
+
 async function readWorkspaceResponse(response, fallbackMessage) {
   const contentType = response.headers.get("content-type") || "";
   let data;
@@ -24,7 +28,7 @@ async function readWorkspaceResponse(response, fallbackMessage) {
 }
 
 export async function getWorkspaceOverview(token) {
-  const response = await fetch("/api/workspace/overview", {
+  const response = await apiFetch("/api/workspace/overview", {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -34,7 +38,7 @@ export async function getWorkspaceOverview(token) {
 }
 
 export async function createWorkspaceBoard(payload, token) {
-  const response = await fetch("/api/workspace/boards", {
+  const response = await apiFetch("/api/workspace/boards", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -47,7 +51,7 @@ export async function createWorkspaceBoard(payload, token) {
 }
 
 export async function updateWorkspaceBoard(boardId, payload, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -60,7 +64,7 @@ export async function updateWorkspaceBoard(boardId, payload, token) {
 }
 
 export async function toggleWorkspaceBoardStar(boardId, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}/star`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}/star`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${token}`
@@ -71,7 +75,7 @@ export async function toggleWorkspaceBoardStar(boardId, token) {
 }
 
 export async function archiveWorkspaceBoard(boardId, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}/archive`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}/archive`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -82,7 +86,7 @@ export async function archiveWorkspaceBoard(boardId, token) {
 }
 
 export async function restoreWorkspaceBoard(boardId, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}/restore`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}/restore`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -93,7 +97,7 @@ export async function restoreWorkspaceBoard(boardId, token) {
 }
 
 export async function duplicateWorkspaceBoard(boardId, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}/duplicate`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}/duplicate`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -104,7 +108,7 @@ export async function duplicateWorkspaceBoard(boardId, token) {
 }
 
 export async function deleteWorkspaceBoard(boardId, token) {
-  const response = await fetch(`/api/workspace/boards/${boardId}`, {
+  const response = await apiFetch(`/api/workspace/boards/${boardId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`

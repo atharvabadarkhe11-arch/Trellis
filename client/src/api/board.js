@@ -1,3 +1,7 @@
+import { apiUrl } from "./baseUrl";
+
+const apiFetch = (input, init) => fetch(apiUrl(input), init);
+
 async function readBoardResponse(response, fallbackMessage) {
   const contentType = response.headers.get("content-type") || "";
   let data;
@@ -24,7 +28,7 @@ async function readBoardResponse(response, fallbackMessage) {
 }
 
 export async function getBoardDetails(boardId, token) {
-  const response = await fetch(`/api/boards/${boardId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
     headers: {
       Authorization: `Bearer ${token}`
     }
@@ -34,7 +38,7 @@ export async function getBoardDetails(boardId, token) {
 }
 
 export async function updateBoardDetails(boardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -47,7 +51,7 @@ export async function updateBoardDetails(boardId, payload, token) {
 }
 
 export async function createBoardMember(boardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/members`, {
+  const response = await apiFetch(`/api/boards/${boardId}/members`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -60,7 +64,7 @@ export async function createBoardMember(boardId, payload, token) {
 }
 
 export async function deleteBoardMember(boardId, memberId, token) {
-  const response = await fetch(`/api/boards/${boardId}/members/${memberId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/members/${memberId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -71,7 +75,7 @@ export async function deleteBoardMember(boardId, memberId, token) {
 }
 
 export async function createBoardCard(boardId, listId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/cards`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/cards`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -84,7 +88,7 @@ export async function createBoardCard(boardId, listId, payload, token) {
 }
 
 export async function createBoardList(boardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -97,7 +101,7 @@ export async function createBoardList(boardId, payload, token) {
 }
 
 export async function updateBoardList(boardId, listId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -110,7 +114,7 @@ export async function updateBoardList(boardId, listId, payload, token) {
 }
 
 export async function deleteBoardList(boardId, listId, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -121,7 +125,7 @@ export async function deleteBoardList(boardId, listId, token) {
 }
 
 export async function duplicateBoardList(boardId, listId, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/duplicate`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/duplicate`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -132,7 +136,7 @@ export async function duplicateBoardList(boardId, listId, token) {
 }
 
 export async function archiveBoardList(boardId, listId, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/archive`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/archive`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -143,7 +147,7 @@ export async function archiveBoardList(boardId, listId, token) {
 }
 
 export async function deleteArchivedBoardList(boardId, listId, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/archive`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/archive`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -154,7 +158,7 @@ export async function deleteArchivedBoardList(boardId, listId, token) {
 }
 
 export async function restoreBoardList(boardId, listId, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/restore`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/restore`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -165,7 +169,7 @@ export async function restoreBoardList(boardId, listId, token) {
 }
 
 export async function reorderBoardList(boardId, listId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/lists/${listId}/reorder`, {
+  const response = await apiFetch(`/api/boards/${boardId}/lists/${listId}/reorder`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -178,7 +182,7 @@ export async function reorderBoardList(boardId, listId, payload, token) {
 }
 
 export async function reorderBoardCard(boardId, cardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/reorder`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/reorder`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -191,7 +195,7 @@ export async function reorderBoardCard(boardId, cardId, payload, token) {
 }
 
 export async function moveBoardCard(boardId, cardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/move`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/move`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -204,7 +208,7 @@ export async function moveBoardCard(boardId, cardId, payload, token) {
 }
 
 export async function updateBoardCard(boardId, cardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -217,7 +221,7 @@ export async function updateBoardCard(boardId, cardId, payload, token) {
 }
 
 export async function createBoardComment(boardId, cardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/comments`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/comments`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -230,7 +234,7 @@ export async function createBoardComment(boardId, cardId, payload, token) {
 }
 
 export async function updateBoardComment(boardId, cardId, commentId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/comments/${commentId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/comments/${commentId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -243,7 +247,7 @@ export async function updateBoardComment(boardId, cardId, commentId, payload, to
 }
 
 export async function deleteBoardComment(boardId, cardId, commentId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/comments/${commentId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/comments/${commentId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -254,7 +258,7 @@ export async function deleteBoardComment(boardId, cardId, commentId, token) {
 }
 
 export async function createBoardChecklistItem(boardId, cardId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/checklist`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/checklist`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -267,7 +271,7 @@ export async function createBoardChecklistItem(boardId, cardId, payload, token) 
 }
 
 export async function toggleBoardChecklistItem(boardId, cardId, itemId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}`, {
     method: "PATCH",
     headers: {
       Authorization: `Bearer ${token}`
@@ -278,7 +282,7 @@ export async function toggleBoardChecklistItem(boardId, cardId, itemId, token) {
 }
 
 export async function updateBoardChecklistItem(boardId, cardId, itemId, payload, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}/text`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}/text`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",
@@ -291,7 +295,7 @@ export async function updateBoardChecklistItem(boardId, cardId, itemId, payload,
 }
 
 export async function deleteBoardChecklistItem(boardId, cardId, itemId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/checklist/${itemId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -302,7 +306,7 @@ export async function deleteBoardChecklistItem(boardId, cardId, itemId, token) {
 }
 
 export async function duplicateBoardCard(boardId, cardId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/duplicate`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/duplicate`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -313,7 +317,7 @@ export async function duplicateBoardCard(boardId, cardId, token) {
 }
 
 export async function archiveBoardCard(boardId, cardId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/archive`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/archive`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -324,7 +328,7 @@ export async function archiveBoardCard(boardId, cardId, token) {
 }
 
 export async function deleteArchivedBoardCard(boardId, cardId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/archive`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/archive`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
@@ -335,7 +339,7 @@ export async function deleteArchivedBoardCard(boardId, cardId, token) {
 }
 
 export async function restoreBoardCard(boardId, cardId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}/restore`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}/restore`, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${token}`
@@ -346,7 +350,7 @@ export async function restoreBoardCard(boardId, cardId, token) {
 }
 
 export async function deleteBoardCard(boardId, cardId, token) {
-  const response = await fetch(`/api/boards/${boardId}/cards/${cardId}`, {
+  const response = await apiFetch(`/api/boards/${boardId}/cards/${cardId}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`
