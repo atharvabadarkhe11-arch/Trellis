@@ -5,6 +5,8 @@ This project will be built step by step as a Trello-style MERN application.
 ## Current structure
 
 ```text
+api/
+scripts/
 client/
   public/
   src/
@@ -12,24 +14,14 @@ client/
     app/
     assets/
     components/
-      board/
-      cards/
       common/
       layout/
-      lists/
-      modals/
     features/
       auth/
       board/
-      cards/
-      lists/
-      members/
       workspace/
-    hooks/
-    lib/
     pages/
     routes/
-    store/
     styles/
     utils/
 
@@ -37,25 +29,15 @@ server/
   src/
     config/
     controllers/
-    database/
-      seeders/
+    data/
     middlewares/
-    models/
     modules/
       activity/
       auth/
       board/
-      card/
-      list/
-      member/
       workspace/
     routes/
-    services/
-    sockets/
-    utils/
     validators/
-  tests/
-  uploads/
 ```
 
 ## Build order
@@ -512,3 +494,5 @@ Demo login credentials for this step:
 Email: demo@trellis.com
 Password: password123
 ```
+#   T r e l l i s  
+ 
